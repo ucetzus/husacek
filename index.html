@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husáček — Školní noviny</title>
+  <meta name="description" content="Husáček – školní noviny ZŠ. Přečtěte si naše vydání, rozhovory, ankety a více." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║              HUSÁČEK – KONFIGURACE WEBU (upravuj tady!)             ║
+     ╚══════════════════════════════════════════════════════════════════════╝ -->
+<script>
+const CONFIG = {
+
+  // ── UPOZORNĚNÍ (warning banner) ─────────────────────────────────────────
+  warning: {
+    enabled:    true,                            // true = zobrazit, false = skrýt
+    text:       "⚠️  Tento web je v beta verzi – některé funkce ještě nejsou dokončeny.",
+    bgColor:    "#ff6d00",                       // barva pozadí banneru
+    textColor:  "#ffffff",                       // barva textu banneru
+    dismissable: true,                           // může uživatel zavřít? true/false
+  },
+
+  // ── BARVY WEBU ───────────────────────────────────────────────────────────
+  colors: {
+    accent:     "#00e5ff",   // hlavní neonová barva (cyan)
+    accent2:    "#7c4dff",   // druhá barva (fialová)
+    accent3:    "#ff3d6b",   // třetí barva (červená)
+    bg:         "#050a14",   // hlavní pozadí
+    bg2:        "#091525",   // sekundární pozadí
+    card:       "rgba(8, 20, 40, 0.75)",  // barva karet
+    text:       "#dff0fc",   // hlavní text
+    textMuted:  "#6b99b8",   // tlumený text
+  },
+
+  // ── LOGO / NÁZEV ─────────────────────────────────────────────────────────
+  siteName:     "HUSÁČEK",
+  siteTagline:  "Školní noviny",
+  schoolName:   "ZŠ Husova",                    // název školy
+
+  // ── COPYRIGHT ────────────────────────────────────────────────────────────
+  copyrightYear: "2024–2025",
+  copyrightText: "Husáček si nárokuje všechna vlastnická práva k tomuto webu.",
+
+  // ── KONTAKT ──────────────────────────────────────────────────────────────
+  email:        "novinyhusacek@seznam.cz",
+  discord:      "https://discord.gg/mvy6UmSbFA",
+  statusPage:   "http://husacek-status.betteruptime.com",
+
+  // ── ÚVODNÍ ANIMACE ───────────────────────────────────────────────────────
+  splashDuration: 2800,   // ms – jak dlouho trvá úvodní animace
+
+  // ── CESTY KE SLOŽKÁM ─────────────────────────────────────────────────────
+  // Obrázky: složka "Images/" v root GitHub repozitáře
+  // PDF noviny: složka "Noviny/" v root GitHub repozitáře
+  imagesPath: "Images/",
+  novinePath: "Noviny/",
+
+  // ── NOVINY (přidávej nová vydání sem) ────────────────────────────────────
+  // Pro každé vydání:
+  //   title    – název vydání
+  //   subtitle – podnázev / ročník
+  //   date     – datum / měsíc
+  //   desc     – krátký popis
+  //   pdf      – název souboru v složce Noviny/  (např. "unor.pdf")
+  //   cover    – náhledový obrázek v složce Images/ (nebo "" pro výchozí)
+  //   badge    – nepovinný štítek (např. "NOVÉ!", "2025/26")
+  noviny: [
+    {
+      title:    "Husáček",
+      subtitle: "Únor 2024",
+      date:     "Únor 2024",
+      desc:     "První noviny Husáček jsou tu! Přečtěte si naše úplně první vydání.",
+      pdf:      "unor.pdf",
+      cover:    "",
+      badge:    "#1",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Březen 2024",
+      date:     "Březen 2024",
+      desc:     "Druhé noviny jsou zase zde! Více zajímavých článků a novinek.",
+      pdf:      "brezen.pdf",
+      cover:    "",
+      badge:    "#2",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Duben 2024",
+      date:     "Duben 2024",
+      desc:     "Třetí noviny Husáček jsou už vydané! Nevynechte ani jeden článek.",
+      pdf:      "duben.pdf",
+      cover:    "",
+      badge:    "#3",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Květen 2024",
+      date:     "Květen 2024",
+      desc:     "Jako vždy, noviny za květen jsou tady! Přečtěte si co se dělo.",
+      pdf:      "kveten.pdf",
+      cover:    "",
+      badge:    "#4",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Červen 2024",
+      date:     "Červen 2024",
+      desc:     "Páté noviny jsou zde! Konec školního roku plný událostí.",
+      pdf:      "cerven.pdf",
+      cover:    "",
+      badge:    "#5",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Září 2024",
+      date:     "Září 2024",
+      desc:     "Šesté noviny jsou vydány jako vždy! Nový rok, nové příběhy.",
+      pdf:      "zari.pdf",
+      cover:    "",
+      badge:    "#6",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Říjen & Listopad 2024",
+      date:     "Říjen–Listopad 2024",
+      desc:     "Poslední noviny v roce 2024 jsou zde! Dvojité vydání pro dvojnásobnou zábavu.",
+      pdf:      "rijen_listopad.pdf",
+      cover:    "",
+      badge:    "#7",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Prosinec & Leden 2024/25",
+      date:     "Prosinec 2024 – Leden 2025",
+      desc:     "Přinášíme další noviny v roce 2025! Vánoční vydání plné překvapení.",
+      pdf:      "prosinec_leden.pdf",
+      cover:    "",
+      badge:    "#8",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Únor–Duben 2025",
+      date:     "Únor–Duben 2025",
+      desc:     "Toto číslo novin má nový design! Svěží vzhled pro nové období.",
+      pdf:      "unor_duben_2025.pdf",
+      cover:    "",
+      badge:    "#9",
+    },
+    {
+      title:    "Husáček",
+      subtitle: "Září 2025/26",
+      date:     "Září 2025",
+      desc:     "Nové číslo Husáčku ve školním roce 2025/26! Vítejte zpět.",
+      pdf:      "zari_2025_26.pdf",
+      cover:    "",
+      badge:    "NOVÉ!",
+    },
+  ],
+
+  // ── TÝM ──────────────────────────────────────────────────────────────────
+  team: [
+    { name: "Matyáš Kázecký",     role: "Šéfredaktor",                    avatar: "" },
+    { name: "Matěj Voráček",      role: "Mluvčí, redaktor & editor",       avatar: "" },
+    { name: "Matyáš Novodvorský", role: "Pomocník",                        avatar: "" },
+  ],
+
+};
+// ════════════════════════════════════════════════════════════════════════════
+//  KONEC KONFIGURACE – dál neupravuj, pokud nevíš co děláš  :)
+// ════════════════════════════════════════════════════════════════════════════
+</script>
+
+<!-- ══ STYLY ══════════════════════════════════════════════════════════════ -->
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Syne', sans-serif;
+  background: #050a14;
+  color: #dff0fc;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+::selection { background: rgba(0,229,255,.25); color: #fff; }
+
+/* ── CSS VARS (applied by JS on load) ────────────────────────────────── */
+:root {
+  --accent:      #00e5ff;
+  --accent2:     #7c4dff;
+  --accent3:     #ff3d6b;
+  --bg:          #050a14;
+  --bg2:         #091525;
+  --card:        rgba(8,20,40,0.75);
+  --text:        #dff0fc;
+  --muted:       #6b99b8;
+  --radius:      20px;
+  --radius-sm:   12px;
+  --nav-h:       68px;
+}
+
+/* ── SPLASH SCREEN ───────────────────────────────────────────────────── */
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #020810;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity .6s ease, visibility .6s;
+}
+#splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 900;
+  letter-spacing: .08em;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: splashPulse 1.4s ease-in-out infinite alternate;
+}
+.splash-sub {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: .5rem;
+  animation: fadeUp .8s .3s both;
+}
+.splash-bar {
+  width: 200px; height: 3px; background: rgba(255,255,255,.08);
+  border-radius: 99px; margin-top: 2.5rem; overflow: hidden;
+}
+.splash-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 99px;
+  animation: splashLoad var(--splash-dur,2.8s) linear forwards;
+}
+@keyframes splashPulse {
+  from { filter: brightness(1) drop-shadow(0 0 20px var(--accent)); }
+  to   { filter: brightness(1.3) drop-shadow(0 0 50px var(--accent)); }
+}
+@keyframes splashLoad {
+  from { width: 0%; } to { width: 100%; }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── BACKGROUND CANVAS ───────────────────────────────────────────────── */
+#bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+
+/* ── ABSTRACT FLOATING ORBS ──────────────────────────────────────────── */
+.orb {
+  position: fixed; border-radius: 50%; z-index: 0;
+  pointer-events: none; filter: blur(80px); opacity: .18;
+}
+.orb1 { width:600px; height:600px; background: var(--accent2); top:-200px; right:-200px; animation: orbFloat1 20s ease-in-out infinite; }
+.orb2 { width:400px; height:400px; background: var(--accent);  bottom:-100px; left:-100px; animation: orbFloat2 17s ease-in-out infinite; }
+.orb3 { width:300px; height:300px; background: var(--accent3); top:40%; left:35%; animation: orbFloat3 25s ease-in-out infinite; }
+@keyframes orbFloat1 {
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(-60px,80px) scale(1.1);}
+  66%{transform:translate(40px,-40px) scale(.9);}
+}
+@keyframes orbFloat2 {
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(80px,-80px) scale(1.15);}
+}
+@keyframes orbFloat3 {
+  0%,100%{transform:translate(0,0) scale(1);}
+  25%{transform:translate(-40px,60px) scale(.85);}
+  75%{transform:translate(60px,-30px) scale(1.1);}
+}
+
+/* ── WARNING BANNER ──────────────────────────────────────────────────── */
+#warning-banner {
+  position: relative; z-index: 1000;
+  padding: .6rem 1.2rem;
+  font-size: .85rem; font-weight: 600; letter-spacing: .03em;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+#warning-banner.hidden { display: none; }
+#warning-banner button {
+  background: rgba(0,0,0,.25); border: none; color: inherit;
+  cursor: pointer; padding: .2rem .6rem; border-radius: 99px; font-size: .8rem;
+  transition: background .2s;
+}
+#warning-banner button:hover { background: rgba(0,0,0,.4); }
+
+/* ── NAVIGATION ──────────────────────────────────────────────────────── */
+#navbar {
+  position: sticky; top: 0; z-index: 500;
+  height: var(--nav-h);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  background: rgba(5,10,20,.75);
+  border-bottom: 1px solid rgba(0,229,255,.08);
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  gap: 1.5rem;
+}
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem; font-weight: 900; letter-spacing: .1em;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  flex-shrink: 0; cursor: pointer;
+}
+.nav-links {
+  display: flex; gap: .25rem; flex-wrap: wrap;
+  list-style: none; margin-left: .5rem;
+}
+.nav-links li a {
+  display: block; padding: .45rem .85rem; border-radius: 99px;
+  font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--muted); transition: color .2s, background .2s;
+  white-space: nowrap;
+}
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: var(--accent); background: rgba(0,229,255,.08);
+}
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; margin-left: auto; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--muted); border-radius: 99px;
+  transition: .3s;
+}
+#nav-mobile {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  z-index: 490; padding: 1rem 1.5rem;
+  background: rgba(5,10,20,.97); border-bottom: 1px solid rgba(0,229,255,.1);
+}
+#nav-mobile.open { display: block; }
+#nav-mobile a {
+  display: block; padding: .75rem .5rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  font-size: .95rem; font-weight: 600; color: var(--muted);
+  transition: color .2s;
+}
+#nav-mobile a:hover { color: var(--accent); }
+
+/* ── SECTIONS ────────────────────────────────────────────────────────── */
+.section {
+  display: none; position: relative; z-index: 1;
+  min-height: calc(100vh - var(--nav-h) - 20px);
+  padding: 4rem 2rem 6rem;
+  max-width: 1280px; margin: 0 auto;
+  animation: sectionIn .45s ease both;
+}
+.section.active { display: block; }
+@keyframes sectionIn {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── SECTION TITLE ───────────────────────────────────────────────────── */
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900; letter-spacing: .06em;
+  margin-bottom: .5rem;
+  background: linear-gradient(90deg, var(--text) 0%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.section-sub {
+  color: var(--muted); font-size: 1rem; margin-bottom: 3rem; letter-spacing: .03em;
+}
+.divider {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 99px; margin-bottom: 2.5rem;
+}
+
+/* ── HERO ────────────────────────────────────────────────────────────── */
+#home { text-align: center; display: none; align-items: center; justify-content: center; flex-direction: column; }
+#home.active { display: flex; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(0,229,255,.08); border: 1px solid rgba(0,229,255,.2);
+  color: var(--accent); border-radius: 99px; padding: .35rem 1rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; margin-bottom: 2rem;
+  animation: fadeUp .6s .1s both;
+}
+.hero-badge::before {
+  content: ''; width:8px; height:8px; border-radius:50%;
+  background: var(--accent);
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900; letter-spacing: .06em; line-height: 1;
+  background: linear-gradient(135deg, #fff 0%, var(--accent) 40%, var(--accent2) 80%, var(--accent3) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: fadeUp .6s .25s both;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: 400;
+  color: var(--muted); letter-spacing: .2em; text-transform: uppercase;
+  margin-top: .75rem; animation: fadeUp .6s .4s both;
+}
+.hero-tagline {
+  font-size: clamp(.9rem, 1.8vw, 1.1rem);
+  color: var(--text); opacity: .7; margin-top: 1.5rem; max-width: 520px;
+  line-height: 1.7; animation: fadeUp .6s .55s both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp .6s .7s both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .8rem 2rem; border-radius: 99px; font-weight: 700;
+  font-size: .9rem; letter-spacing: .06em; cursor: pointer;
+  transition: all .25s; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; box-shadow: 0 4px 24px rgba(0,229,255,.3);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 36px rgba(0,229,255,.45);
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(0,229,255,.3); color: var(--accent);
+}
+.btn-outline:hover {
+  background: rgba(0,229,255,.08); transform: translateY(-3px);
+}
+.hero-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+  margin-top: 4rem; width: 100%; max-width: 700px;
+  animation: fadeUp .6s .9s both;
+}
+.hero-stat {
+  background: var(--card); border: 1px solid rgba(0,229,255,.1);
+  border-radius: var(--radius); padding: 1.2rem; backdrop-filter: blur(10px);
+}
+.hero-stat-n {
+  font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
+  color: var(--accent); display: block;
+}
+.hero-stat-l {
+  font-size: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* ── NEWSPAPER GRID ──────────────────────────────────────────────────── */
+.noviny-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.noviny-card {
+  background: var(--card);
+  border: 1px solid rgba(0,229,255,.08);
+  border-radius: var(--radius);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  cursor: pointer;
+  position: relative;
+}
+.noviny-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(0,229,255,.35);
+  box-shadow: 0 16px 48px rgba(0,229,255,.12);
+}
+.noviny-card-cover {
+  height: 160px;
+  background: linear-gradient(135deg, var(--bg2), rgba(0,40,80,.8));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.noviny-card-cover img { width:100%; height:100%; object-fit: cover; }
+.noviny-cover-placeholder {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  user-select: none;
+}
+.noviny-cover-grid {
+  position: absolute; inset: 0; opacity: .15;
+  background-image: linear-gradient(rgba(0,229,255,.4) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,229,255,.4) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.noviny-badge {
+  position: absolute; top: .75rem; right: .75rem;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  color: #fff; border-radius: 99px; padding: .2rem .65rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+}
+.noviny-body {
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+.noviny-date {
+  font-size: .72rem; color: var(--accent); letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: .35rem;
+}
+.noviny-title {
+  font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700;
+  line-height: 1.3; margin-bottom: .5rem; color: var(--text);
+}
+.noviny-desc {
+  font-size: .83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.1rem;
+}
+.noviny-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(0,229,255,.1); border: 1px solid rgba(0,229,255,.25);
+  color: var(--accent); border-radius: 99px; padding: .45rem 1.1rem;
+  font-size: .8rem; font-weight: 700; letter-spacing: .05em;
+  transition: all .2s; width: 100%; justify-content: center;
+}
+.noviny-btn:hover { background: rgba(0,229,255,.2); }
+
+/* ── PDF MODAL ───────────────────────────────────────────────────────── */
+#pdf-modal {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(2,6,14,.92); backdrop-filter: blur(12px);
+  display: none; flex-direction: column;
+}
+#pdf-modal.open { display: flex; }
+.pdf-modal-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(8,20,40,.9);
+  border-bottom: 1px solid rgba(0,229,255,.1);
+  flex-shrink: 0;
+}
+.pdf-modal-title {
+  font-family: 'Orbitron', sans-serif; font-size: .95rem; font-weight: 700;
+  color: var(--text); flex: 1;
+}
+.pdf-modal-close {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  color: var(--text); cursor: pointer; width: 36px; height: 36px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: background .2s; flex-shrink: 0;
+}
+.pdf-modal-close:hover { background: rgba(255,61,107,.25); color: var(--accent3); }
+.pdf-modal-dl {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(0,229,255,.1); border: 1px solid rgba(0,229,255,.2);
+  color: var(--accent); border-radius: 99px; padding: .4rem 1rem;
+  font-size: .8rem; font-weight: 700; cursor: pointer;
+  text-decoration: none; flex-shrink: 0; transition: background .2s;
+}
+.pdf-modal-dl:hover { background: rgba(0,229,255,.2); }
+#pdf-iframe {
+  flex: 1; border: none; background: #111;
+  display: block; width: 100%;
+}
+.pdf-fallback {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 1.2rem; padding: 3rem; text-align: center; flex: 1;
+}
+.pdf-fallback p { color: var(--muted); font-size: .95rem; line-height: 1.7; }
+
+/* ── GLASS CARD ──────────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--card); border: 1px solid rgba(0,229,255,.1);
+  border-radius: var(--radius); padding: 2rem;
+  backdrop-filter: blur(12px);
+  transition: border-color .3s, box-shadow .3s;
+}
+.glass-card:hover {
+  border-color: rgba(0,229,255,.25);
+  box-shadow: 0 8px 32px rgba(0,229,255,.08);
+}
+
+/* ── TEAM GRID ───────────────────────────────────────────────────────── */
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.5rem;
+}
+.team-card {
+  background: var(--card); border: 1px solid rgba(0,229,255,.1);
+  border-radius: var(--radius); padding: 2rem 1.5rem;
+  text-align: center; backdrop-filter: blur(12px);
+  transition: transform .3s, border-color .3s;
+}
+.team-card:hover { transform: translateY(-5px); border-color: rgba(0,229,255,.3); }
+.team-avatar {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; color: #fff;
+  overflow: hidden;
+}
+.team-avatar img { width:100%; height:100%; object-fit:cover; }
+.team-name {
+  font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: .3rem;
+}
+.team-role {
+  font-size: .82rem; color: var(--accent); letter-spacing: .04em;
+}
+
+/* ── CONTACT ────────────────────────────────────────────────────────── */
+.contact-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.5rem;
+}
+.contact-card {
+  background: var(--card); border: 1px solid rgba(0,229,255,.1);
+  border-radius: var(--radius); padding: 1.8rem;
+  backdrop-filter: blur(12px); transition: border-color .3s;
+}
+.contact-card:hover { border-color: rgba(0,229,255,.3); }
+.contact-icon {
+  font-size: 2rem; margin-bottom: .8rem; display: block;
+}
+.contact-label {
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: .4rem;
+}
+.contact-value {
+  font-size: .95rem; color: var(--text); word-break: break-all;
+}
+.contact-value a { color: var(--accent); transition: opacity .2s; }
+.contact-value a:hover { opacity: .7; }
+
+/* ── COMINGSOON ──────────────────────────────────────────────────────── */
+.coming-soon {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 40vh; text-align: center; gap: 1rem;
+}
+.coming-glyph {
+  font-size: 4rem; opacity: .3; animation: spin 8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.coming-title {
+  font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900;
+  color: var(--muted);
+}
+.coming-sub { color: var(--muted); opacity: .6; font-size: .9rem; }
+
+/* ── FOOTER ──────────────────────────────────────────────────────────── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(0,229,255,.07);
+  padding: 2rem; text-align: center;
+  font-size: .8rem; color: var(--muted);
+  letter-spacing: .04em; line-height: 1.8;
+}
+footer .footer-logo {
+  font-family: 'Orbitron', sans-serif; font-size: .9rem; font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: .1em; margin-bottom: .5rem;
+}
+
+/* ── SCROLL INDICATOR ────────────────────────────────────────────────── */
+.scroll-indicator {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  color: var(--muted); font-size: .7rem; letter-spacing: .12em;
+  text-transform: uppercase; animation: bounce 2s ease-in-out infinite;
+}
+.scroll-indicator svg { opacity: .5; }
+@keyframes bounce {
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(6px);}
+}
+
+/* ── ABSTRACT GRID OVERLAY ───────────────────────────────────────────── */
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media(max-width:768px){
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  #navbar { padding: 0 1.2rem; }
+  .section { padding: 2.5rem 1.2rem 4rem; }
+  .hero-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media(max-width:480px){
+  .hero-grid { grid-template-columns: 1fr; gap: .75rem; }
+}
+
+/* ── UTILITY ─────────────────────────────────────────────────────────── */
+.highlight { color: var(--accent); }
+.mt-1 { margin-top: .5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+
+/* ── NEON GLOW LINE ──────────────────────────────────────────────────── */
+.neon-line {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin: 2rem 0; opacity: .4;
+}
+</style>
+
+<!-- ══ SPLASH ══════════════════════════════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-logo" id="splash-logo">HUSÁČEK</div>
+  <div class="splash-sub" id="splash-sub">Školní noviny</div>
+  <div class="splash-bar">
+    <div class="splash-bar-fill" id="splash-fill"></div>
+  </div>
+</div>
+
+<!-- ══ BACKGROUND ELEMENTS ════════════════════════════════════════════════ -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="grid-overlay"></div>
+
+<!-- ══ WARNING BANNER ═════════════════════════════════════════════════════ -->
+<div id="warning-banner" class="hidden">
+  <span id="warn-text"></span>
+  <button id="warn-close" title="Zavřít">✕</button>
+</div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">HUSÁČEK</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="navigate('home')" data-page="home">Domů</a></li>
+    <li><a href="#" onclick="navigate('noviny')" data-page="noviny">Noviny</a></li>
+    <li><a href="#" onclick="navigate('rozhovory')" data-page="rozhovory">Rozhovory</a></li>
+    <li><a href="#" onclick="navigate('videa')" data-page="videa">Videa z akcí</a></li>
+    <li><a href="#" onclick="navigate('ankety')" data-page="ankety">Ankety</a></li>
+    <li><a href="#" onclick="navigate('skola')" data-page="skola">O škole</a></li>
+    <li><a href="#" onclick="navigate('onas')" data-page="onas">O nás</a></li>
+    <li><a href="#" onclick="navigate('souteze')" data-page="souteze">Soutěže</a></li>
+    <li><a href="#" onclick="navigate('kontakt')" data-page="kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ MOBILE NAV ══════════════════════════════════════════════════════════ -->
+<div id="nav-mobile">
+  <a href="#" onclick="navigate('home');toggleMobileNav()">🏠 Domů</a>
+  <a href="#" onclick="navigate('noviny');toggleMobileNav()">📰 Noviny</a>
+  <a href="#" onclick="navigate('rozhovory');toggleMobileNav()">🎤 Rozhovory</a>
+  <a href="#" onclick="navigate('videa');toggleMobileNav()">🎥 Videa z akcí</a>
+  <a href="#" onclick="navigate('ankety');toggleMobileNav()">📊 Ankety</a>
+  <a href="#" onclick="navigate('skola');toggleMobileNav()">🏫 O naší škole</a>
+  <a href="#" onclick="navigate('onas');toggleMobileNav()">👥 O nás</a>
+  <a href="#" onclick="navigate('souteze');toggleMobileNav()">🏆 Soutěže</a>
+  <a href="#" onclick="navigate('kontakt');toggleMobileNav()">✉️ Kontakt</a>
+</div>
+
+<!-- ══ MAIN ═════════════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ─── HOME ──────────────────────────────────────────────────────────── -->
+  <section id="home" class="section" style="position:relative;">
+    <div class="hero-badge" id="hero-badge">● Školní noviny</div>
+    <h1 class="hero-title">HUSÁČEK</h1>
+    <p class="hero-subtitle" id="hero-subtitle">Školní noviny</p>
+    <p class="hero-tagline" id="hero-tagline">
+      Tvoje školní zpravodajství — rozhovory, aktuality, zábavy i ankety.
+      Vše na jednom místě.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="navigate('noviny')">📰 Číst noviny</button>
+      <button class="btn btn-outline" onclick="navigate('kontakt')">✉️ Kontakt</button>
+    </div>
+    <div class="hero-grid" id="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-n" id="stat-editions">10</span>
+        <span class="hero-stat-l">vydání</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">2024</span>
+        <span class="hero-stat-l">rok vzniku</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">∞</span>
+        <span class="hero-stat-l">nadšení</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NOVINY ────────────────────────────────────────────────────────── -->
+  <section id="noviny" class="section">
+    <h2 class="section-title">Noviny</h2>
+    <p class="section-sub">Všechna vydání Husáčku — klikni na vydání pro přečtení PDF.</p>
+    <div class="divider"></div>
+    <div class="noviny-grid" id="noviny-grid"></div>
+  </section>
+
+  <!-- ─── ROZHOVORY ─────────────────────────────────────────────────────── -->
+  <section id="rozhovory" class="section">
+    <h2 class="section-title">Rozhovory & názory</h2>
+    <p class="section-sub">Zajímavé rozhovory, komentáře a názory ze školního života.</p>
+    <div class="divider"></div>
+    <div class="coming-soon">
+      <div class="coming-glyph">◈</div>
+      <div class="coming-title">Brzy k dispozici</div>
+      <div class="coming-sub">Tato sekce se připravuje. Sleduj nás!</div>
+    </div>
+  </section>
+
+  <!-- ─── VIDEA ─────────────────────────────────────────────────────────── -->
+  <section id="videa" class="section">
+    <h2 class="section-title">Videa z akcí</h2>
+    <p class="section-sub">Záznamy ze školních akcí, výletů a událostí.</p>
+    <div class="divider"></div>
+    <div class="coming-soon">
+      <div class="coming-glyph">▶</div>
+      <div class="coming-title">Brzy k dispozici</div>
+      <div class="coming-sub">Videa a fotky se připravují. Sleduj nás!</div>
+    </div>
+  </section>
+
+  <!-- ─── ANKETY ────────────────────────────────────────────────────────── -->
+  <section id="ankety" class="section">
+    <h2 class="section-title">Ankety & otázky pro vás</h2>
+    <p class="section-sub">Zapoj se! Hlasuj v anketách a zodpověz naše otázky.</p>
+    <div class="divider"></div>
+    <div class="coming-soon">
+      <div class="coming-glyph">◉</div>
+      <div class="coming-title">Brzy k dispozici</div>
+      <div class="coming-sub">Ankety se připravují. Sleduj nás!</div>
+    </div>
+  </section>
+
+  <!-- ─── O ŠKOLE ───────────────────────────────────────────────────────── -->
+  <section id="skola" class="section">
+    <h2 class="section-title">O naší škole</h2>
+    <p class="section-sub" id="skola-sub">Informace, aktuality a zajímavosti o naší škole.</p>
+    <div class="divider"></div>
+    <div class="glass-card" style="max-width:600px;">
+      <p style="font-size:1.05rem;line-height:1.8;color:var(--muted);">
+        Vítej na stránce naší školy! Zde brzy najdeš informace o aktivitách,
+        projektech a životě <span class="highlight" id="school-name-inline"></span>.
+        Husáček tě bude pravidelně informovat o všem, co se děje.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── O NÁS ──────────────────────────────────────────────────────────── -->
+  <section id="onas" class="section">
+    <h2 class="section-title">O nás</h2>
+    <p class="section-sub">Tým za Husáčkem — lidé, kteří to všechno dělají.</p>
+    <div class="divider"></div>
+    <div class="team-grid" id="team-grid"></div>
+    <div class="neon-line mt-3"></div>
+    <div class="glass-card mt-2" style="max-width:600px;">
+      <p style="font-size:.95rem;line-height:1.8;color:var(--muted);">
+        Husáček jsou školní noviny vydávané žáky pro žáky.
+        Naším cílem je informovat, bavit a dávat prostor pro vyjádření všem.
+        Máš nápad nebo chceš přispět? <span class="highlight">Napiš nám!</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── SOUTĚŽE ───────────────────────────────────────────────────────── -->
+  <section id="souteze" class="section">
+    <h2 class="section-title">Soutěže</h2>
+    <p class="section-sub">Soutěže a výzvy pro čtenáře Husáčku.</p>
+    <div class="divider"></div>
+    <div class="coming-soon">
+      <div class="coming-glyph">🏆</div>
+      <div class="coming-title">Brzy k dispozici</div>
+      <div class="coming-sub">Soutěže se připravují. Sleduj nás!</div>
+    </div>
+  </section>
+
+  <!-- ─── KONTAKT ───────────────────────────────────────────────────────── -->
+  <section id="kontakt" class="section">
+    <h2 class="section-title">Kontakt</h2>
+    <p class="section-sub">Napiš nám, připoj se, sleduj stav webu.</p>
+    <div class="divider"></div>
+    <div class="contact-grid" id="contact-grid"></div>
+    <div class="neon-line" style="margin-top:2.5rem;"></div>
+    <div class="glass-card" style="max-width:600px;margin-top:1.5rem;">
+      <div class="contact-label">Kdo píše noviny?</div>
+      <div id="contact-team-list" style="margin-top:.8rem;display:flex;flex-direction:column;gap:.6rem;"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ PDF MODAL ═══════════════════════════════════════════════════════════ -->
+<div id="pdf-modal">
+  <div class="pdf-modal-bar">
+    <div class="pdf-modal-title" id="pdf-modal-title">Husáček</div>
+    <a class="pdf-modal-dl" id="pdf-modal-dl" href="#" target="_blank" download>
+      ⬇ Stáhnout PDF
+    </a>
+    <button class="pdf-modal-close" onclick="closePdfModal()" title="Zavřít">✕</button>
+  </div>
+  <div id="pdf-content" style="flex:1;display:flex;flex-direction:column;">
+    <iframe id="pdf-iframe" title="PDF viewer"></iframe>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<footer id="site-footer">
+  <div class="footer-logo">HUSÁČEK</div>
+  <div id="footer-copy"></div>
+  <div id="footer-rights" style="margin-top:.25rem;opacity:.6;"></div>
+  <div style="margin-top:.5rem;">
+    Web běží na <a href="https://pages.github.com" target="_blank" style="color:var(--accent);">GitHub Pages</a>
+    · Beta verze
+  </div>
+</footer>
+
+<!-- ══ SCRIPT ══════════════════════════════════════════════════════════════ -->
+<script>
+// ── Apply config ──────────────────────────────────────────────────────────
+(function applyConfig() {
+  const c = CONFIG.colors;
+  const r = document.documentElement.style;
+  if (c.accent)    r.setProperty('--accent', c.accent);
+  if (c.accent2)   r.setProperty('--accent2', c.accent2);
+  if (c.accent3)   r.setProperty('--accent3', c.accent3);
+  if (c.bg)        r.setProperty('--bg', c.bg);
+  if (c.bg2)       r.setProperty('--bg2', c.bg2);
+  if (c.card)      r.setProperty('--card', c.card);
+  if (c.text)      r.setProperty('--text', c.text);
+  if (c.textMuted) r.setProperty('--muted', c.textMuted);
+  document.body.style.background = c.bg || '#050a14';
+  document.body.style.color = c.text || '#dff0fc';
+
+  // Splash duration
+  const fill = document.getElementById('splash-fill');
+  if (fill) fill.style.animationDuration = (CONFIG.splashDuration / 1000) + 's';
+})();
+
+// ── Warning banner ────────────────────────────────────────────────────────
+(function setupWarning() {
+  const w = CONFIG.warning;
+  const banner = document.getElementById('warning-banner');
+  if (!w.enabled) return;
+  banner.classList.remove('hidden');
+  banner.style.background = w.bgColor || '#ff6d00';
+  banner.style.color = w.textColor || '#fff';
+  document.getElementById('warn-text').textContent = w.text || '';
+  const closeBtn = document.getElementById('warn-close');
+  if (!w.dismissable) { closeBtn.style.display = 'none'; return; }
+  closeBtn.addEventListener('click', () => {
+    banner.style.opacity = '0'; banner.style.transition = 'opacity .3s';
+    setTimeout(() => banner.classList.add('hidden'), 300);
+  });
+})();
+
+// ── Splash screen ─────────────────────────────────────────────────────────
+(function setupSplash() {
+  const splash = document.getElementById('splash');
+  setTimeout(() => {
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 700);
+  }, CONFIG.splashDuration || 2800);
+})();
+
+// ── Fill static text from config ──────────────────────────────────────────
+(function fillStaticText() {
+  const el = (id) => document.getElementById(id);
+  if (el('hero-subtitle')) {
+    // already set in HTML
+  }
+  // Footer
+  if (el('footer-copy')) {
+    el('footer-copy').textContent = '© ' + CONFIG.copyrightYear + ' ' + CONFIG.siteName;
+  }
+  if (el('footer-rights')) {
+    el('footer-rights').textContent = CONFIG.copyrightText;
+  }
+  if (el('school-name-inline')) {
+    el('school-name-inline').textContent = CONFIG.schoolName;
+  }
+  if (el('stat-editions')) {
+    el('stat-editions').textContent = CONFIG.noviny.length;
+  }
+})();
+
+// ── Build newspaper grid ──────────────────────────────────────────────────
+(function buildNovinGrid() {
+  const grid = document.getElementById('noviny-grid');
+  if (!grid) return;
+  CONFIG.noviny.forEach((n, i) => {
+    const card = document.createElement('div');
+    card.className = 'noviny-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <div class="noviny-card-cover">
+        ${n.cover
+          ? `<img src="${CONFIG.imagesPath}${n.cover}" alt="${n.title} ${n.subtitle}" loading="lazy">`
+          : `<div class="noviny-cover-grid"></div>
+             <div class="noviny-cover-placeholder">${n.subtitle.substring(0,3).toUpperCase()}</div>`
+        }
+        ${n.badge ? `<div class="noviny-badge">${n.badge}</div>` : ''}
+      </div>
+      <div class="noviny-body">
+        <div class="noviny-date">${n.date}</div>
+        <div class="noviny-title">${n.title} — ${n.subtitle}</div>
+        <div class="noviny-desc">${n.desc}</div>
+        <button class="noviny-btn" onclick="openPdf('${CONFIG.novinePath}${n.pdf}','${n.title} – ${n.subtitle}')">
+          📖 Přečíst noviny
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+})();
+
+// ── Build team grid ───────────────────────────────────────────────────────
+(function buildTeamGrid() {
+  const grid = document.getElementById('team-grid');
+  const list = document.getElementById('contact-team-list');
+  CONFIG.team.forEach(m => {
+    const initial = m.name.split(' ').map(w => w[0]).join('').substring(0,2);
+    if (grid) {
+      const card = document.createElement('div');
+      card.className = 'team-card';
+      card.innerHTML = `
+        <div class="team-avatar">
+          ${m.avatar
+            ? `<img src="${CONFIG.imagesPath}${m.avatar}" alt="${m.name}">`
+            : initial
+          }
+        </div>
+        <div class="team-name">${m.name}</div>
+        <div class="team-role">${m.role}</div>
+      `;
+      grid.appendChild(card);
+    }
+    if (list) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.5rem;align-items:center;color:var(--text);font-size:.9rem;';
+      row.innerHTML = `<span style="color:var(--accent);font-weight:700;min-width:120px;">${m.name}</span>
+                       <span style="color:var(--muted);">${m.role}</span>`;
+      list.appendChild(row);
+    }
+  });
+})();
+
+// ── Build contact cards ───────────────────────────────────────────────────
+(function buildContact() {
+  const grid = document.getElementById('contact-grid');
+  if (!grid) return;
+  const items = [
+    { icon: '✉️', label: 'Email', value: `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>` },
+    { icon: '💬', label: 'Discord', value: `<a href="${CONFIG.discord}" target="_blank" rel="noopener">Připojit se na Discord</a>` },
+    { icon: '🟢', label: 'Status webu', value: `<a href="${CONFIG.statusPage}" target="_blank" rel="noopener">${CONFIG.statusPage.replace('http://','')}</a>` },
+  ];
+  items.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'contact-card';
+    card.innerHTML = `
+      <span class="contact-icon">${it.icon}</span>
+      <div class="contact-label">${it.label}</div>
+      <div class="contact-value">${it.value}</div>
+    `;
+    grid.appendChild(card);
+  });
+})();
+
+// ── Navigation ────────────────────────────────────────────────────────────
+let currentPage = 'home';
+function navigate(page, pushState = true) {
+  // Hide all
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  // Show target
+  const target = document.getElementById(page);
+  if (target) {
+    target.classList.add('active');
+    currentPage = page;
+  }
+  // Update nav active state
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Update hash
+  if (pushState) {
+    history.pushState({ page }, '', '#' + page);
+  }
+}
+
+// Handle back/forward
+window.addEventListener('popstate', (e) => {
+  const page = e.state?.page || location.hash.replace('#','') || 'home';
+  navigate(page, false);
+});
+
+// Initial page from hash
+(function initNav() {
+  const hash = location.hash.replace('#','');
+  navigate(hash && document.getElementById(hash) ? hash : 'home', false);
+})();
+
+// ── PDF Modal ─────────────────────────────────────────────────────────────
+function openPdf(pdfPath, title) {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
+  const dl = document.getElementById('pdf-modal-dl');
+  const titleEl = document.getElementById('pdf-modal-title');
+
+  titleEl.textContent = title;
+  dl.href = pdfPath;
+  dl.download = pdfPath.split('/').pop();
+
+  // Try to load PDF in iframe
+  iframe.style.display = 'block';
+  iframe.src = pdfPath;
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { iframe.src = ''; }, 300);
+}
+
+// Close PDF modal on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePdfModal();
+});
+
+// Close on backdrop click (outside bar)
+document.getElementById('pdf-modal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('pdf-modal')) closePdfModal();
+});
+
+// ── Mobile nav ────────────────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('nav-mobile').classList.toggle('open');
+}
+
+// ── Particle canvas background ────────────────────────────────────────────
+(function particles() {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bg-canvas';
+  canvas.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;';
+  document.body.insertBefore(canvas, document.body.firstChild);
+
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+
+  const accent = CONFIG.colors.accent || '#00e5ff';
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makePoint() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25,
+      r: Math.random() * 1.5 + .5,
+      a: Math.random(),
+    };
+  }
+
+  for (let i = 0; i < 80; i++) pts.push(makePoint());
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = accent + Math.floor(p.a * 60).toString(16).padStart(2,'0');
+      ctx.fill();
+    });
+
+    // Draw connecting lines
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 100) {
+          const alpha = (1 - dist/100) * .12;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = accent + Math.floor(alpha * 255).toString(16).padStart(2,'0');
+          ctx.lineWidth = .5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
